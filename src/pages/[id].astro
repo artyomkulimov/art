@@ -65,7 +65,7 @@ const record = [
 
   {p.story && (
     <section aria-labelledby="story">
-      <h2 id="story">story</h2>
+      <h2 class="hidden" id="story">story</h2>
       <p class="dim">{p.story}</p>
       {p.storyFrom && (
         <p class="subtle small">
@@ -79,7 +79,7 @@ const record = [
   )}
 
   <section aria-labelledby="record">
-    <h2 id="record">record</h2>
+    <h2 class="hidden" id="record">record</h2>
     <dl class="ruled">
       {record.map(([term, value]) => (
         <div class="entry">
@@ -99,7 +99,7 @@ const record = [
   </section>
 
   <section aria-labelledby="more">
-    <h2 id="more">more</h2>
+    <h2 class="hidden" id="more">more</h2>
     <div class="more">
       {others.map((o) => (
         <a class="other" href={`/${o.id}/`}>

@@ -19,7 +19,7 @@ const count = String(paintings.length).padStart(2, "0");
   </header>
 
   <section aria-labelledby="paintings">
-    <h2 id="paintings">paintings</h2>
+    <h2 class="hidden" id="paintings">paintings</h2>
     <ol class="works">
       {paintings.map((p, index) => (
         <li>
