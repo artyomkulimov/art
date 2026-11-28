@@ -1,5 +1,126 @@
 ---
-import Wall from "@/components/Wall.astro";
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import { getPaintings } from "@/lib/paintings";
+
+const paintings = await getPaintings();
+const years = paintings.map((p) => Number.parseInt(p.year, 10));
+const span = `${Math.min(...years)}–${Math.max(...years)}`;
+const count = String(paintings.length).padStart(2, "0");
 ---
 
-<Wall />
+<Layout
+  description="A small collection of paintings, each with its story, details and a link to the full-size original."
+  title="art | artyom"
+>
+  <header class="hero">
+    <h1 class="title">art</h1>
+    <p class="subtle">{count} paintings · {span} · public domain</p>
+  </header>
+
+  <section aria-labelledby="paintings">
+    <h2 id="paintings">paintings</h2>
+    <ol class="works">
+      {paintings.map((p, index) => (
+        <li>
+          <a class="work" href={`/${p.id}/`}>
+            <Image
+              alt={`${p.title}, ${p.artist}, ${p.year}`}
+              class="shot"
+              loading={index === 0 ? "eager" : "lazy"}
+              sizes="(min-width: 640px) 600px, 92vw"
+              src={p.image}
+              widths={[600, 900, 1200]}
+            />
+            <span class="row">
+              <span class="name">{p.title.toLowerCase()}</span>
+              <span class="what">
+                {p.artist.toLowerCase()}, {p.year}
+              </span>
+              <span aria-hidden="true" class="arrow">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>
+
+<style>
+  .hero > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .works {
+    padding: 0;
+    list-style: none;
+  }
+
+  .works li + li {
+    margin-top: 3rem;
+  }
+
+  .work {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .work :global(.shot) {
+    transition: filter 0.2s;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin-top: 0.75rem;
+  }
+
+  .name {
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .what {
+    color: var(--muted);
+  }
+
+  .arrow {
+    margin-left: auto;
+    color: var(--muted);
+    transition:
+      color 0.15s,
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .work:hover :global(.shot) {
+    filter: brightness(1.12);
+  }
+
+  .work:hover .name,
+  .work:hover .arrow {
+    color: var(--link);
+  }
+
+  .work:hover .arrow {
+    transform: translateX(0.25rem);
+  }
+
+  @media (max-width: 40rem) {
+    .row {
+      flex-wrap: wrap;
+      gap: 0 0.75rem;
+    }
+
+    .arrow {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work:hover .arrow {
+      transform: none;
+    }
+  }
+</style>

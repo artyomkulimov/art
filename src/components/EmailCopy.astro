@@ -1,0 +1,54 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const email = "artyomkulimov@gmail.com";
+---
+
+<button
+  aria-label={`email, copy ${email}`}
+  class={className}
+  data-email={email}
+  data-email-copy
+  title={email}
+  type="button"
+>
+  email
+</button>
+
+<script>
+  const copyButtons = document.querySelectorAll("[data-email-copy]");
+
+  for (const button of copyButtons) {
+    if (!(button instanceof HTMLButtonElement)) {
+      continue;
+    }
+
+    const label = button.textContent || "email";
+    const email = button.dataset.email || "";
+    let timeoutId: number | undefined;
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        button.textContent = "copied";
+        if (timeoutId) {
+          window.clearTimeout(timeoutId);
+        }
+        timeoutId = window.setTimeout(() => {
+          button.textContent = label;
+        }, 1200);
+      } catch {
+        button.textContent = "error";
+        if (timeoutId) {
+          window.clearTimeout(timeoutId);
+        }
+        timeoutId = window.setTimeout(() => {
+          button.textContent = label;
+        }, 1200);
+      }
+    });
+  }
+</script>

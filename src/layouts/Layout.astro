@@ -1,0 +1,147 @@
+---
+import geistLatinFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import geistMonoLatinFont from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import EmailCopy from "@/components/EmailCopy.astro";
+import "@/styles/global.css";
+
+interface Props {
+  description: string;
+  /** Social preview image, an absolute or site-relative URL. */
+  image?: string;
+  title: string;
+}
+
+const { description, image, title } = Astro.props;
+const site = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, site).toString();
+const imageUrl = image ? new URL(image, site).toString() : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical}>
+    <link
+      rel="preload"
+      href={geistMonoLatinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    >
+    <link
+      rel="preload"
+      href={geistLatinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    >
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:type" content="website">
+    {imageUrl && <meta content={imageUrl} property="og:image" />}
+    <meta
+      name="twitter:card"
+      content={imageUrl ? "summary_large_image" : "summary"}
+    >
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="me" href="https://artyomkulimov.com">
+          <span aria-hidden="true" class="back">←</span>
+          artyom kulimov
+        </a>
+        <nav aria-label="elsewhere" class="links">
+          <a href="https://github.com/artyomkulimov">github</a>
+          <a href="https://x.com/artyomkulimov">x</a>
+          <a href="https://www.linkedin.com/in/artyom-kulimov-7a5032265/">
+            linkedin
+          </a>
+          <EmailCopy class="email" />
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="foot">
+        © {new Date().getFullYear()} artyom kulimov ·
+        <a class="pill" href="https://github.com/artyomkulimov/art">source</a>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .me {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .back {
+    display: inline-block;
+    margin-right: 0.25rem;
+    color: var(--muted);
+    transition:
+      color 0.15s,
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .me:hover,
+  .me:hover .back {
+    color: var(--link);
+  }
+
+  .me:hover .back {
+    transform: translateX(-0.25rem);
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .links a,
+  .links :global(.email) {
+    padding: 0;
+    font: inherit;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    transition: color 0.15s;
+  }
+
+  .links a:hover,
+  .links :global(.email:hover) {
+    color: var(--ink);
+  }
+
+  .foot {
+    margin-top: 4.5rem;
+    color: var(--subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .me:hover .back {
+      transform: none;
+    }
+  }
+</style>

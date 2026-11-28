@@ -1,10 +1,9 @@
 # One entry per painting. To add one: drop the image in src/assets/paintings/
-# and copy a block below. The wall lays paintings out automatically, in this
-# order and at their real relative size. Size comes from `medium`
-# ("… 123 × 185 cm"); add `size: { h, w, approx }` when it isn't there.
-# `story` is a short text about the painting; `storyFrom` credits where it
-# comes from. `details` are optional points of
-# interest (x/y are 0–1 across the image).
+# and copy a block below. Paintings are listed in this order. Size comes from
+# `medium` ("… 123 × 185 cm"); add `size: { h, w, approx }` when it isn't
+# there. `story` is a short text about the painting; `storyFrom` credits where
+# it comes from. `details` are optional points of interest, shown as zoomed
+# crops (x/y are 0–1 across the image).
 
 - id: pandemonium
   title: Pandemonium
